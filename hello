@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ffd6f6, #bde7ff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .birthday {
+            text-align: center;
+            z-index: 5;
+        }
+
+        h1 {
+            font-size: 50px;
+            color: #ff4fa3;
+            text-shadow: 3px 3px white;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            color: #444;
+        }
+
+        .bird {
+            font-size: 120px;
+            display: inline-block;
+            cursor: pointer;
+            user-select: none;
+            filter: drop-shadow(0 10px 5px rgba(0,0,0,0.15));
+        }
+
+        /* Jump animation */
+        .jump {
+            animation: jump 0.7s ease;
+        }
+
+        @keyframes jump {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            30% {
+                transform: translateY(-150px) rotate(-8deg);
+            }
+
+            60% {
+                transform: translateY(-170px) rotate(8deg);
+            }
+
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+        }
+
+        button {
+            border: none;
+            background: #ff5ca8;
+            color: white;
+            padding: 14px 25px;
+            border-radius: 30px;
+            font-size: 18px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            top: -20px;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(720deg);
+            }
+        }
+
+        .message {
+            font-size: 20px;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="birthday">
+
+        <h1>🎉 HAPPY BIRTHDAY! 🎉</h1>
+
+        <h2>🎂 Have an amazing birthday, bro! 🎂</h2>
+
+        <div id="bird" class="bird">🐦</div>
+
+        <p class="message">
+            The fluffy bird has arrived. 💀
+        </p>
+
+        <button onclick="makeBirdJump()">
+            🐒 MAKE THE BIRD JUMP
+        </button>
+
+    </div>
+
+    <script>
+
+        const bird = document.getElementById("bird");
+
+        function monkeySound() {
+
+            // Funny monkey-style sound using the browser's voice
+            const sound = new SpeechSynthesisUtterance(
+                "hello niggers!"
+            );
+
+            sound.pitch = 1.8;
+            sound.rate = 1.2;
+            sound.volume = 1;
+
+            speechSynthesis.cancel();
+            speechSynthesis.speak(sound);
+        }
+
+        function makeBirdJump() {
+
+            // Restart animation
+            bird.classList.remove("jump");
+
+            void bird.offsetWidth;
+
+            bird.classList.add("jump");
+
+            // Monkey sound every jump
+            monkeySound();
+
+            // Confetti
+            createConfetti();
+        }
+
+        function createConfetti() {
+
+            for (let i = 0; i < 25; i++) {
+
+                const confetti = document.createElement("div");
+
+                confetti.classList.add("confetti");
+
+                confetti.style.left =
+                    Math.random() * 100 + "vw";
+
+                confetti.style.background =
+                    "hsl(" + Math.random() * 360 + ", 100%, 60%)";
+
+                confetti.style.animationDuration =
+                    (Math.random() * 2 + 2) + "s";
+
+                confetti.style.transform =
+                    "rotate(" + Math.random() * 360 + "deg)";
+
+                document.body.appendChild(confetti);
+
+                setTimeout(() => {
+                    confetti.remove();
+                }, 4000);
+            }
+        }
+
+        // Make the bird jump when clicked
+        bird.addEventListener("click", makeBirdJump);
+
+    </script>
+
+</body>
+</html>
